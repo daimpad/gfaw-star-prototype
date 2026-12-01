@@ -1,0 +1,47 @@
+/* ============================================================================
+   kommentare-star.css — Anpassung des Kommentar-Werkzeugs an den STAR-Prototyp
+   ----------------------------------------------------------------------------
+   Wird NACH kommentare.css geladen. kommentare.css/.js bleiben unverändert
+   (Kopie aus daimpad/kommentator); alles STAR-Spezifische steht hier.
+
+   - Akzentfarbe: STAR-Grün statt Lila (passend zu --green-d der App).
+   - Schwebender Knopf + Menü unten LINKS statt rechts: rechts liegen die
+     Fragen-Navigation, „Weiter“ und der Reiter „Maßnahmen“ (Audit).
+     Ab 821 px sitzt der Knopf in der freien Fläche der Seitenleiste, über
+     dem Link „gfaw.eu“; darunter (Handy) kleiner, in der Ecke.
+   ========================================================================== */
+
+.kommentare-scope{
+  --k-accent:#237032;       /* = --green-d der App */
+  --k-accent-ink:#ffffff;
+  --k-accent-soft:#e3f3e7;  /* = --green-100 der App */
+}
+
+/* Dunkelmodus des Werkzeugs (die App selbst bleibt hell) */
+@media(prefers-color-scheme:dark){
+  .kommentare-scope:not(.kommentare-light){
+    --k-accent:#6cc283;
+    --k-accent-ink:#0f1a12;
+    --k-accent-soft:#1d3324;
+  }
+}
+.kommentare-scope.kommentare-dark{
+  --k-accent:#6cc283;
+  --k-accent-ink:#0f1a12;
+  --k-accent-soft:#1d3324;
+}
+
+/* Knopf und Menü nach links */
+.kommentare-fab{
+  right:auto;left:1.2rem;bottom:4.25rem;
+  width:2.9rem;height:2.9rem;font-size:1.15rem;
+}
+.kommentare-panel{
+  right:auto;left:1.2rem;bottom:7.75rem;
+}
+
+/* Handy/Tablet hochkant (App-Umbruch bei 820 px): keine Seitenleiste */
+@media(max-width:820px){
+  .kommentare-fab{left:.75rem;bottom:.75rem;width:2.6rem;height:2.6rem;font-size:1.05rem}
+  .kommentare-panel{left:.75rem;bottom:4rem}
+}
