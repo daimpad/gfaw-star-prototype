@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-This repo contains **only a pre-built, static output artifact**: a single self-contained `index.html` (~700KB, minified React app bundled by Vite, fonts inlined) that serves as a clickable UI mockup of the "STAR" sustainability tool frontend. There is no source code, no `package.json`, and no build tooling here — the entire app (JS + CSS) is inlined into `index.html` so it opens directly via `file://` with no server, no install step, and no dependencies. All data in the mockup is mocked; there is no backend and no real data.
+This repo is mainly a **pre-built, static output artifact** (plus a few hand-maintained files, see below): a single self-contained `index.html` (~1MB, minified React app bundled by Vite, fonts inlined) that serves as a clickable UI mockup of the "STAR" sustainability tool frontend. There is no source code, no `package.json`, and no build tooling here — the entire app (JS + CSS) is inlined into `index.html` so it opens directly via `file://` with no server, no install step, and no dependencies. All data in the mockup is mocked; there is no backend and no real data.
 
 Because there is nothing to compile, lint, or test in this repo, there are no build/lint/test commands to run here. Do not attempt to `npm install` or add tooling to this repo — it is intentionally just the built output.
 
@@ -19,6 +19,14 @@ cp dist/index.html ../prototype/index.html
 ```
 
 If asked to change actual application behavior (not just the static artifact), that work belongs in `cse-star-app/`, not here — check whether that repository is available/added to the session before assuming changes can be made in-place. Editing the minified `index.html` directly by hand is not viable for real feature work; it should only be treated as a build output to be replaced wholesale.
+
+## Files that are *not* build output
+
+Besides the built `index.html`, the repo holds a few files that are maintained directly here:
+
+- **`kommentare.js` / `kommentare.css`** — a vendored copy of the comment tool from `daimpad/kommentator` (MIT; vanilla JS, no build). It lets reviewers highlight text on the prototype page, attach comments, and export/merge them as JSON; state lives only in memory (no server, no `localStorage`). Update it by copying newer versions of both files from that repo, not by editing them here. All its CSS is scoped under the `kommentare-` prefix.
+- **The kommentator snippet at the end of `index.html`** (between `<!-- kommentator -->` and `<!-- /kommentator -->`, just before `</body>`) links those two files and calls `Kommentare.init({ container: 'body', notes: 'floating', toolbarMode: 'floating', ... })` 250 ms after `load`, once the React app has rendered. When `index.html` is replaced by a new build, check that this snippet is still there and that the comment tool still starts.
+- **`fragebogen/index.html`** — a small, hand-written static page. The questionnaire for content approval (GfaW, as of July 2026) is closed; the page now only says so and links back to the prototype (`../`). Its styling is inline and independent of the app.
 
 ## Deployment
 
